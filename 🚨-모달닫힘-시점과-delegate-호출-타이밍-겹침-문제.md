@@ -50,3 +50,9 @@ iOS에서 `present(_:animated:)`는 현재 최상단의 뷰컨트롤러가 다�
 BookDetailViewController 안에서 바로 `delegate?.didAddBook(book)`를 호출해서 SearchVC가 alert를 올리려고 하는 순간에, BookDetailViewController는 동시에 dismiss 중 인 것이다.
 
 그러면 누가 알럿을 올려야 할까?
+
+알럿은 화면에 보여지고 있는 컨트롤러가 올리는게 가장 안전하다.
+지금 상황에서 보면, DetailVC는 담기를 트리거만 하고, 실제 UI(알럿 띄우기)는 SearchVC가 책임지는게 맞다.
+근데 여기서, SearchVC가 알럿을 띄우는 순간에 최상단에 있어야한다. 그래서 dismiss 완료 후에 delegate를 호출해야 한다.
+
+## 추가 개념..
