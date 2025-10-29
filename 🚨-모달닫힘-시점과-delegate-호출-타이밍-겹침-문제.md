@@ -55,7 +55,7 @@ BookDetailViewController 안에서 바로 `delegate?.didAddBook(book)`를 호출
 지금 상황에서 보면, DetailVC는 담기를 트리거만 하고, 실제 UI(알럿 띄우기)는 SearchVC가 책임지는게 맞다.
 근데 여기서, SearchVC가 알럿을 띄우는 순간에 최상단에 있어야한다. 그래서 dismiss 완료 후에 delegate를 호출해야 한다.
 
-## 메인 스레드와 present 규칙
+## present, dismiss는 메인 스레드에서 실행하자
 
 present 와 dismiss는 메인 스레드에서 실행되어야 한다.
 유저 탭 이벤트는 기본적으로 메인 스레드에서 발생하지만, dismiss 완료 콜백(completion) 안에서 다음 UI 작업을 이어붙이는 패턴이 가장 안전하다.
