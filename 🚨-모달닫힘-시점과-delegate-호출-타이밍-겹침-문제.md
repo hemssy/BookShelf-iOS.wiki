@@ -45,7 +45,8 @@ dismiss->delegate 순서로 바꿔서 해결!
 ## 왜 이런 버그가 발생했을까?
 
 iOS에서 `present(_:animated:)`는 현재 최상단의 뷰컨트롤러가 다른 뷰를 올리는 구조이다.
+
 지금 흐름은 모달(DetailVC)이 떠 있는 동안, 하단에 있는 SearchVC가 알럿을 띄우고 하는 상황이다.
-BookDetailViewController 안에서 바로 `delegate?.didAddBook(book)`를 호출해서 SearchVC가 alert를 올리려고 하는 순간에, BookDetailViewController는 동시에 dismiss 중이다.
+BookDetailViewController 안에서 바로 `delegate?.didAddBook(book)`를 호출해서 SearchVC가 alert를 올리려고 하는 순간에, BookDetailViewController는 동시에 dismiss 중 인 것이다.
 
 그러면 누가 알럿을 올려야 할까?
