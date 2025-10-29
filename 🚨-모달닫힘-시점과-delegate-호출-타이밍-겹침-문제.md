@@ -1,1 +1,50 @@
 🚨 모달닫힘 시점과 delegate 호출 타이밍 겹침 문제
+
+## 코드 작성의도
+책 상세정보 모달에서 "담기" 버튼 탭 시, 모달이 닫히고 담기완료 알럿이 뜸
+
+## 발생한 버그
+모달이 닫히고 알럿이 안뜸
+
+```swift
+    // 담기 버튼 탭 시 실행되는 함수
+    @objc private func addBookTapped() {
+        guard let book = book else { return }
+
+        // 델리게이트를 통해 상위 뷰컨트롤러에 알림
+        delegate?.didAddBook(book)
+
+        // 모달 닫기
+        dismiss(animated: true, completion: nil)
+    }
+```
+
+## 버그 발생한 상황 설명
+`BookDetailViewController.addBookTapped()`에서 delegate 호출 후에 바로 dismiss 하고 있고,
+SearchViewController는 delegate에서 present(alert) 를 하고있다.
+
+
+## 일단 해결방법부터 보면..
+```swift
+@objc private func addBookTapped() {
+    guard let book = book else { return }
+
+    // 모달을 닫은 뒤에 delegate 실행
+    dismiss(animated: true) {
+        self.delegate?.didAddBook(book)
+    }
+}
+```
+
+DetailVC에서 모달을 완전히 내리고(completion)나서, delegate를 호출하는 방식으로 해결했다.
+
+delegate->dismiss 순서로 문제가 생긴거고,
+dismiss->delegate 순서로 바꿔서 해결!
+
+
+**해당 버그는 이번 과제에서 처음만난게 아니라 이전 과제를 진행하면서 모달+알럿 로직을 구현할 때 여러 번 봤었다.**
+
+## 왜 이런 버그가 발생했을까?
+
+iOS에서 present(_:animated:)는 현재 최상단의 뷰컨트롤러가 다른 뷰를 올리는 구조이다.
+지금 흐름은 모달(DetailVC)이 떠 있는 동안, 하단에 있는 SearchVC가
