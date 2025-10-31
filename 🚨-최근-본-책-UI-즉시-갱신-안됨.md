@@ -57,4 +57,4 @@ NotificationCenter.default.addObserver(
 
 ## 해당 버그와 동일하게 해결한 다른 버그
 
-🚨 코어데이터 저장 후 UI 즉시 갱신 안됨
+[🚨 코어데이터 저장 후 UI 즉시 갱신 안됨](https://github.com/hemssy/BookShelf-iOS/pull/33)
