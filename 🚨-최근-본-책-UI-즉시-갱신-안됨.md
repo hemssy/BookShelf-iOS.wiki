@@ -55,6 +55,6 @@ NotificationCenter.default.addObserver(
 
 상세 모달이 닫힐 때(viewWillDisappear) 최근 본 책 갱신 알림 보내고 -> 홈화면에서 그 알림을 받아서 -> loadRecentBooks 함수가 `reloadData()` 실행
 
-## 배운 점
+## 해당 버그와 동일하게 해결한 다른 버그
 
-다음에도 비슷한 버그가 발생하면, 라이프싸이클이랑 NotificationCenter 다시 점검해보기
+🚨 코어데이터 저장 후 UI 즉시 갱신 안됨
